@@ -24,10 +24,19 @@ class Page(HTMLParser):
 
 def main():
     public = Path(__file__).resolve().parents[1] / "public"
+    if not public.is_dir() or public.is_symlink():
+        raise SystemExit("Expected public/ to be a regular directory in the checkout")
+
+    paths = sorted(public.rglob("*"))
+    for path in paths:
+        if path.is_symlink():
+            raise SystemExit(f"Symbolic link in public/: {path.relative_to(public)}")
+
     prefix = "/website/"
     pages = {
         path.relative_to(public).as_posix(): Page(path.read_text(encoding="utf-8"))
-        for path in sorted(public.rglob("*.html"))
+        for path in paths
+        if path.suffix == ".html" and path.is_file()
     }
     for entry in ("index.html", "publish/index.html"):
         if entry not in pages:

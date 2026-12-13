@@ -17,6 +17,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 Open `http://127.0.0.1:8080`. Check narrow and wide widths and keyboard
 navigation, including the skip link. Run `python3 scripts/check_site.py` to
 check local assets, page links and fragments under the Pages project path.
+Use regular files in `public/`. The check rejects symbolic links before
+the Pages action prepares the site artifact.
 
 ## Publish
 
