@@ -4,7 +4,6 @@
   --ink: #18263d;
   --link: #153fa4;
   --rule: #aabbd4;
-  --chip: #dce7f9;
   font: 100% / 1.65 system-ui, sans-serif;
   background: var(--paper);
   color: var(--ink);
@@ -61,8 +60,7 @@ a:hover {
 .wordmark,
 nav,
 h1,
-h2,
-dt span {
+h2 {
   font-family: ui-monospace, "Liberation Mono", monospace;
 }
 
@@ -101,6 +99,15 @@ p {
   max-width: 51ch;
 }
 
+.primary-link {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: 0.65rem 1rem;
+  background: var(--link);
+  color: white;
+  font-weight: 700;
+}
+
 .entry {
   display: grid;
   grid-template-columns: 10.5rem minmax(0, 1fr);
@@ -118,36 +125,44 @@ h2 {
   font-size: 1.05rem;
 }
 
-.services {
-  margin: 0.9rem 0 0;
+.entry p + p,
+.guide p + p {
+  margin-top: 0.7rem;
 }
 
-.services > div + div {
-  margin-top: 0.75rem;
+.guide {
+  max-width: 48rem;
 }
 
-dt {
-  font-weight: 700;
+.guide section {
+  border-top: 1px solid var(--rule);
+  padding: 1.3rem 0 1.5rem;
 }
 
-dt span {
-  display: inline-block;
-  margin-inline-start: 0.45rem;
-  padding-inline: 0.35rem;
-  background: var(--chip);
-  color: var(--ink);
-  font-size: 0.8rem;
-  font-weight: 400;
+.guide h2 {
+  margin-bottom: 0.55rem;
 }
 
-dd {
-  margin: 0;
+.guide pre {
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background: white;
+}
+
+.guide li + li {
+  margin-top: 0.45rem;
 }
 
 .repo-links {
   margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.site-footer {
+  margin-top: 1.4rem;
+  font-size: 0.95rem;
 }
 
 @media (max-width: 38rem) {

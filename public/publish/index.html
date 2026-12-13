@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Publish a public student project, portfolio or club site for free with GitHub Pages.">
+  <title>Publish a student project site | SCOIFA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../">SCOIFA</a>
+    <nav aria-label="Main">
+      <a href="../#resources">Resources</a>
+      <a href="../#contribute">Contribute</a>
+    </nav>
+  </header>
+  <main id="main" class="guide" tabindex="-1">
+    <div class="intro">
+      <h1>Publish a student project site</h1>
+      <p>Use a GitHub account and a web browser to publish a simple project page, club site or portfolio. You can do this for free with a public repository.</p>
+    </div>
+
+    <section aria-labelledby="create">
+      <h2 id="create">1. Create a page</h2>
+      <p>Create a public repository in your own account, for example <code>student-project</code>. On the repository’s <strong>Code</strong> tab, create a file called <code>index.html</code> at the root. Replace the title, heading and description in this example and commit the file to your default branch.</p>
+      <pre tabindex="0" aria-label="Example index.html"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Campus Map Project&lt;/title&gt;
+&lt;h1&gt;Campus Map Project&lt;/h1&gt;
+&lt;p&gt;We’re documenting step-free routes between campus buildings.&lt;/p&gt;
+&lt;/html&gt;</code></pre>
+      <p>Anyone can read the site and the repository history. Keep student IDs, private coursework, passwords and unapproved photos out of both. Publish only material you have permission to share.</p>
+    </section>
+
+    <section aria-labelledby="publish">
+      <h2 id="publish">2. Publish with GitHub Pages</h2>
+      <ol>
+        <li>Open the repository’s <strong>Settings → Pages</strong>.</li>
+        <li>Choose <strong>Deploy from a branch</strong> as the source. Select your default branch (usually <code>main</code>) and <strong>/(root)</strong>, then save.</li>
+        <li>After the deployment finishes, open <strong>Visit site</strong> on that settings page. For a project repository the URL is typically <code>https://USERNAME.github.io/student-project/</code>.</li>
+        <li>Open the URL in a private browser window and try it on a phone. Use the Tab key to reach every link and check that images have text alternatives where needed.</li>
+      </ol>
+      <p>GitHub’s <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">site setup documentation</a> has screenshots and help for deployment failures.</p>
+    </section>
+
+    <section aria-labelledby="update">
+      <h2 id="update">3. Update and share</h2>
+      <p>Edit and commit <code>index.html</code> to publish an update. Use relative paths like <code>photos/demo.jpg</code> for files in your repository so they keep working under the project’s URL. Check the repository’s <strong>Actions</strong> tab if the site shows an old version or returns a 404.</p>
+      <p>Report a problem with this guide in the <a href="https://github.com/scoifa/website/issues">website repository</a>. Use GitHub’s support resources for help with your account. Keep private details out of public issues.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="../">Back to SCOIFA</a></footer>
+</body>
+</html>

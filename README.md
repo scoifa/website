@@ -2,7 +2,8 @@
 
 A static introduction to [SCOIFA](https://github.com/scoifa), an independent
 student-run open-source computing collective. It uses HTML and CSS with system
-fonts. Service entries distinguish planned work from operational services.
+fonts and includes a guide to publishing student project sites under students’
+own GitHub accounts.
 
 ## Preview
 
@@ -12,13 +13,28 @@ From the repository root:
 python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-Open `http://127.0.0.1:8080`. Check narrow and wide widths, keyboard navigation
-including the skip link, and the status and contribution links.
+Open `http://127.0.0.1:8080`. Check narrow and wide widths and keyboard
+navigation, including the skip link. Run `python3 scripts/check_site.py` to
+check local assets, page links and fragments under the Pages project path.
 
-## Serve
+## Publish
 
-Serve only the `public/` directory. It contains the complete site, and the
-relative stylesheet URL also works when serving the site under a path prefix.
+The public site is deployed to [GitHub Pages](https://scoifa.github.io/website/).
+A maintainer selects **GitHub Actions** under **Settings → Pages** once.
+The [Website workflow](.github/workflows/pages.yml) checks pull requests and
+deploys only from `main`. It publishes only `public/`. Keep asset and page
+links relative so the site works under `/website/` and in local previews.
+
+After a change lands, check the Website run in **Actions**, open the live
+home page and publishing guide, and check that the stylesheet loads. If
+a deployment breaks, revert the source commit on `main` and verify the
+replacement deployment. If Pages is unavailable, the source and preview
+command remain usable from a clone.
+
+See [GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+for the repository settings and required permissions.
+
+## Preview with Caddy
 
 To preview through Caddy instead, run these from the repository root with
 Caddy installed:
@@ -27,10 +43,6 @@ Caddy installed:
 caddy validate --config Caddyfile.example --adapter caddyfile
 caddy run --config Caddyfile.example --adapter caddyfile
 ```
-
-For future NixOS hosting, package `public/` from a pinned revision and set the
-Caddy file server root to that package's absolute path. Keep deployment and
-listener settings in [infra](https://github.com/scoifa/infra).
 
 ## Contribute
 
