@@ -154,6 +154,19 @@ h2 {
   margin-top: 0.45rem;
 }
 
+.guide details {
+  margin: 1rem 0;
+}
+
+.guide summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.guide summary + p {
+  margin-top: 0.55rem;
+}
+
 .repo-links {
   margin: 0.85rem 0 0;
   padding: 0;

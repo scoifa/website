@@ -25,8 +25,21 @@
 
     <section aria-labelledby="create">
       <h2 id="create">1. Create a page</h2>
-      <p>Create a public repository in your own account, for example <code>student-project</code>. On the repository’s <strong>Code</strong> tab, create a file called <code>index.html</code> at the root. Replace the title, heading and description in this example and commit the file to your default branch.</p>
-      <pre tabindex="0" aria-label="Example index.html"><code>&lt;!doctype html&gt;
+      <p>Anyone can read the site and the repository history. Keep student IDs, private coursework, passwords and unapproved photos out of both. Publish only material you have permission to share.</p>
+      <p>Create a public repository in your own account, for example <code>student-project</code>. Select <strong>Add a README file</strong> when creating it so the repository starts with a branch and the <strong>Add file</strong> menu.</p>
+      <ul class="repo-links">
+        <li><a href="starter/">Preview the starter page</a></li>
+        <li><a href="starter/index.html" download="index.html">Download index.html</a></li>
+      </ul>
+      <ol>
+        <li>Open the downloaded file in your browser. The page works from that one file.</li>
+        <li>In your repository’s <strong>Code</strong> tab, select <strong>Add file → Upload files</strong>. Upload <code>index.html</code> to the root and commit it to the default branch.</li>
+        <li>Open <code>index.html</code> in GitHub and select the pencil icon to edit it. Change the title, heading and sample project text. Keep the license comment in the file. Commit the edit.</li>
+      </ol>
+      <details>
+        <summary>Create a minimal page directly in GitHub</summary>
+        <p>Use <strong>Add file → Create new file</strong>. Name the file <code>index.html</code>, paste this example and replace the title, heading and description. Commit it to the default branch.</p>
+        <pre tabindex="0" aria-label="Example index.html"><code>&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
@@ -34,7 +47,7 @@
 &lt;h1&gt;Campus Map Project&lt;/h1&gt;
 &lt;p&gt;We’re documenting step-free routes between campus buildings.&lt;/p&gt;
 &lt;/html&gt;</code></pre>
-      <p>Anyone can read the site and the repository history. Keep student IDs, private coursework, passwords and unapproved photos out of both. Publish only material you have permission to share.</p>
+      </details>
     </section>
 
     <section aria-labelledby="publish">
@@ -50,7 +63,8 @@
 
     <section aria-labelledby="update">
       <h2 id="update">3. Update and share</h2>
-      <p>Edit and commit <code>index.html</code> to publish an update. Use relative paths like <code>photos/demo.jpg</code> for files in your repository so they keep working under the project’s URL. Check the repository’s <strong>Actions</strong> tab if the site shows an old version or returns a 404.</p>
+      <p>Edit and commit <code>index.html</code> to publish an update. Use relative paths like <code>photos/demo.jpg</code> for files in your repository so they keep working under the project’s URL.</p>
+      <p>If the site shows an old version or returns a 404, check the latest deployment in the repository’s <strong>Actions</strong> tab. Verify that <code>index.html</code> is lowercase, at the root, and on the branch selected under <strong>Settings → Pages</strong>.</p>
       <p>Report a problem with this guide in the <a href="https://github.com/scoifa/website/issues">website repository</a>. Use GitHub’s support resources for help with your account. Keep private details out of public issues.</p>
     </section>
   </main>

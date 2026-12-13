@@ -3,7 +3,8 @@
 A static introduction to [SCOIFA](https://github.com/scoifa), an independent
 student-run open-source computing collective. It uses HTML and CSS with system
 fonts and includes a guide to publishing student project sites under students’
-own GitHub accounts.
+own GitHub accounts. The [starter page](public/publish/starter/index.html)
+works as a single downloadable HTML file with its styles included.
 
 ## Preview
 
