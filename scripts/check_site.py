@@ -11,12 +11,15 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.downloads = []
-        self.stylesheets = []
+        self.language = ""
+        self.resources = []
         self.feed(source)
         self.close()
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "html":
+            self.language = (attrs.get("lang") or "").strip()
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 raise ValueError(f"duplicate id {attrs['id']!r}")
@@ -25,12 +28,16 @@ class Page(HTMLParser):
         href = attrs.get("href")
         if tag == "a" and href and "download" in attrs:
             self.downloads.append((href, attrs["download"]))
-        if tag == "link" and href and "stylesheet" in (attrs.get("rel") or "").lower().split():
-            self.stylesheets.append(href)
+        for key in ("src", "srcset", "poster"):
+            if attrs.get(key):
+                self.resources.append((key, attrs[key]))
+        if tag == "link" and href:
+            self.resources.append(("href", href))
+        if tag == "object" and attrs.get("data"):
+            self.resources.append(("data", attrs["data"]))
 
 
-def main():
-    public = Path(__file__).resolve().parents[1] / "public"
+def check_site(public):
     if not public.is_dir() or public.is_symlink():
         raise SystemExit("Expected public/ to be a regular directory in the checkout")
 
@@ -57,11 +64,15 @@ def main():
         for href, filename in pages[guide].downloads
     ):
         errors.append(f"{guide}: expected a download of the starter named index.html")
-    for href in pages[starter].stylesheets:
-        if urlsplit(href).scheme != "data":
-            errors.append(f"{starter}: stylesheet {href!r} must be included in the downloaded file")
+    for attr, resource in pages[starter].resources:
+        if attr == "srcset":
+            errors.append(f"{starter}: use one inline data URL in src instead of srcset")
+        elif urlsplit(resource).scheme != "data":
+            errors.append(f"{starter}: {attr}={resource!r} must use one inline data URL")
 
     for filename, page in pages.items():
+        if not page.language:
+            errors.append(f"{filename}: set a document language on the html element")
         for link in page.links:
             if urlsplit(link).scheme or urlsplit(link).netloc:
                 continue
@@ -83,4 +94,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    check_site(Path(__file__).resolve().parents[1] / "public")
