@@ -21,12 +21,31 @@
     <div class="intro">
       <h1>Publish a student project site</h1>
       <p>Use a GitHub account and a web browser to publish a simple project page, club site or portfolio. You can do this for free with a public repository.</p>
+      <nav class="guide-nav" aria-label="Publishing steps">
+        <a href="#create">Create</a>
+        <a href="#publish">Publish</a>
+        <a href="#update">Update</a>
+        <a href="#handover">Hand over</a>
+      </nav>
     </div>
 
-    <section aria-labelledby="create">
-      <h2 id="create">1. Create a page</h2>
-      <p>Create a public repository in your own account, for example <code>student-project</code>. On the repository’s <strong>Code</strong> tab, create a file called <code>index.html</code> at the root. Replace the title, heading and description in this example and commit the file to your default branch.</p>
-      <pre tabindex="0" aria-label="Example index.html"><code>&lt;!doctype html&gt;
+    <section id="create" aria-labelledby="create-title">
+      <h2 id="create-title">1. Create a page</h2>
+      <p>Anyone can read the site and the repository history. Keep student IDs, private coursework, passwords and unapproved photos out of both. Publish only material you have permission to share.</p>
+      <p>Create a public repository in your own account, for example <code>student-project</code>. Select <strong>Add a README file</strong> when creating it so the repository starts with a branch and the <strong>Add file</strong> menu.</p>
+      <ul class="repo-links">
+        <li><a href="starter/">Preview the starter page</a></li>
+        <li><a href="starter/index.html" download="index.html">Download index.html</a></li>
+      </ul>
+      <ol>
+        <li>Open the downloaded file in your browser. The page works from that one file.</li>
+        <li>In your repository’s <strong>Code</strong> tab, select <strong>Add file → Upload files</strong>. Upload <code>index.html</code> to the root and commit it to the default branch.</li>
+        <li>Open <code>index.html</code> in GitHub and select the pencil icon to edit it. Change the title, heading and sample project text. Keep the license comment in the file. Commit the edit.</li>
+      </ol>
+      <details>
+        <summary>Create a minimal page directly in GitHub</summary>
+        <p>Use <strong>Add file → Create new file</strong>. Name the file <code>index.html</code>, paste this example and replace the title, heading and description. Commit it to the default branch.</p>
+        <pre tabindex="0" aria-label="Example index.html"><code>&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
@@ -34,11 +53,11 @@
 &lt;h1&gt;Campus Map Project&lt;/h1&gt;
 &lt;p&gt;We’re documenting step-free routes between campus buildings.&lt;/p&gt;
 &lt;/html&gt;</code></pre>
-      <p>Anyone can read the site and the repository history. Keep student IDs, private coursework, passwords and unapproved photos out of both. Publish only material you have permission to share.</p>
+      </details>
     </section>
 
-    <section aria-labelledby="publish">
-      <h2 id="publish">2. Publish with GitHub Pages</h2>
+    <section id="publish" aria-labelledby="publish-title">
+      <h2 id="publish-title">2. Publish with GitHub Pages</h2>
       <ol>
         <li>Open the repository’s <strong>Settings → Pages</strong>.</li>
         <li>Choose <strong>Deploy from a branch</strong> as the source. Select your default branch (usually <code>main</code>) and <strong>/(root)</strong>, then save.</li>
@@ -48,12 +67,29 @@
       <p>GitHub’s <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">site setup documentation</a> has screenshots and help for deployment failures.</p>
     </section>
 
-    <section aria-labelledby="update">
-      <h2 id="update">3. Update and share</h2>
-      <p>Edit and commit <code>index.html</code> to publish an update. Use relative paths like <code>photos/demo.jpg</code> for files in your repository so they keep working under the project’s URL. Check the repository’s <strong>Actions</strong> tab if the site shows an old version or returns a 404.</p>
-      <p>Report a problem with this guide in the <a href="https://github.com/scoifa/website/issues">website repository</a>. Use GitHub’s support resources for help with your account. Keep private details out of public issues.</p>
+    <section id="update" aria-labelledby="update-title">
+      <h2 id="update-title">3. Update and share</h2>
+      <p>Edit and commit <code>index.html</code> to publish an update. Use relative paths like <code>photos/demo.jpg</code> for files in your repository so they keep working under the project’s URL.</p>
+      <p>If the site shows an old version or returns a 404, check the latest deployment in the repository’s <strong>Actions</strong> tab. Verify that <code>index.html</code> is lowercase, at the root, and on the branch selected under <strong>Settings → Pages</strong>.</p>
+    </section>
+
+    <section id="handover" aria-labelledby="handover-title">
+      <h2 id="handover-title">Hand over and recover</h2>
+      <p>Share the repository URL, published URL, and source branch and folder from <strong>Settings → Pages</strong>. The repository owner grants the new editor access to update the page. Ask the editor to make a small change using their own account and verify it on the published site.</p>
+      <p>If the repository changes owners, confirm the new Pages address and update shared links. GitHub redirects the repository URL after a transfer. Visitors to the previous Pages address need the new link. <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository">GitHub repository transfers</a></p>
+      <h3>Restore a working version</h3>
+      <p>Use these steps to recover a site made from the one-file starter.</p>
+      <ol>
+        <li>Open <code>index.html</code> on the publishing branch and choose <strong>History</strong>. Pick the commit from the last deployment you verified. Open the file at that commit, then choose <strong>Raw</strong> and copy the contents. <a href="https://docs.github.com/en/repositories/working-with-files/using-files/viewing-and-understanding-files#viewing-or-copying-the-raw-file-content">GitHub raw file view</a></li>
+        <li>Return to the current <code>index.html</code> on the publishing branch. Use the editor to replace its contents with the working version and save a new commit. <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files">GitHub file editor</a></li>
+        <li>Wait for the new deployment in <strong>Actions</strong>. Open the Pages URL in a private browser window and verify that the working content has returned.</li>
+      </ol>
+      <p>If the publishing branch requires review, create a branch from it, commit the restored file there and ask an authorized reviewer to merge the pull request. Verify the Pages deployment after the merge. <a href="https://docs.github.com/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository">GitHub branch creation</a></p>
+      <p>If private data was published, contact your repository owner promptly. Older copies can remain in Git history even after the live page is fixed. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub sensitive data removal guidance</a></p>
     </section>
   </main>
-  <footer class="site-footer"><a href="../">Back to SCOIFA</a></footer>
+  <footer class="site-footer">
+    <p><a href="../">Back to SCOIFA</a> · <a href="https://github.com/scoifa/website/issues">Report a guide problem</a></p>
+  </footer>
 </body>
 </html>

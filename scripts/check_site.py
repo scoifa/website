@@ -1,4 +1,4 @@
-"""Check links and assets at the GitHub Pages project path."""
+"""Check links, assets and the starter download at the GitHub Pages project path."""
 
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -10,6 +10,8 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.downloads = []
+        self.stylesheets = []
         self.feed(source)
         self.close()
 
@@ -20,20 +22,45 @@ class Page(HTMLParser):
                 raise ValueError(f"duplicate id {attrs['id']!r}")
             self.ids.add(attrs["id"])
         self.links.extend(attrs[key] for key in ("href", "src") if attrs.get(key))
+        href = attrs.get("href")
+        if tag == "a" and href and "download" in attrs:
+            self.downloads.append((href, attrs["download"]))
+        if tag == "link" and href and "stylesheet" in (attrs.get("rel") or "").lower().split():
+            self.stylesheets.append(href)
 
 
 def main():
     public = Path(__file__).resolve().parents[1] / "public"
+    if not public.is_dir() or public.is_symlink():
+        raise SystemExit("Expected public/ to be a regular directory in the checkout")
+
+    paths = sorted(public.rglob("*"))
+    for path in paths:
+        if path.is_symlink():
+            raise SystemExit(f"Symbolic link in public/: {path.relative_to(public)}")
+
     prefix = "/website/"
     pages = {
         path.relative_to(public).as_posix(): Page(path.read_text(encoding="utf-8"))
-        for path in sorted(public.rglob("*.html"))
+        for path in paths
+        if path.suffix == ".html" and path.is_file()
     }
-    for entry in ("index.html", "publish/index.html"):
+    guide = "publish/index.html"
+    starter = "publish/starter/index.html"
+    for entry in ("index.html", guide, starter):
         if entry not in pages:
             raise SystemExit(f"Missing entry page {entry}")
 
     errors = []
+    if not any(
+        urljoin(prefix + guide, href) == prefix + starter and filename == "index.html"
+        for href, filename in pages[guide].downloads
+    ):
+        errors.append(f"{guide}: expected a download of the starter named index.html")
+    for href in pages[starter].stylesheets:
+        if urlsplit(href).scheme != "data":
+            errors.append(f"{starter}: stylesheet {href!r} must be included in the downloaded file")
+
     for filename, page in pages.items():
         for link in page.links:
             if urlsplit(link).scheme or urlsplit(link).netloc:

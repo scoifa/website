@@ -134,6 +134,10 @@ h2 {
   max-width: 48rem;
 }
 
+.guide-nav {
+  margin-top: 1.25rem;
+}
+
 .guide section {
   border-top: 1px solid var(--rule);
   padding: 1.3rem 0 1.5rem;
@@ -143,6 +147,11 @@ h2 {
   margin-bottom: 0.55rem;
 }
 
+.guide h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
 .guide pre {
   overflow: auto;
   padding: 1rem;
@@ -150,8 +159,21 @@ h2 {
   background: white;
 }
 
-.guide li + li {
+.guide ol > li + li {
   margin-top: 0.45rem;
+}
+
+.guide details {
+  margin: 1rem 0;
+}
+
+.guide summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.guide summary + p {
+  margin-top: 0.55rem;
 }
 
 .repo-links {
