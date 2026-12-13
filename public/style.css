@@ -152,11 +152,18 @@ h2 {
   font-size: 1rem;
 }
 
-.guide pre {
+.guide pre,
+.lab-launch {
   overflow: auto;
   padding: 1rem;
   border: 1px solid var(--rule);
   background: white;
+}
+
+.lab-launch {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem 0;
 }
 
 .guide ol > li + li {

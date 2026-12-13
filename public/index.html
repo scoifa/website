@@ -15,6 +15,7 @@
     <nav aria-label="Main">
       <a href="#mission">Mission</a>
       <a href="#resources">Resources</a>
+      <a href="#lab">Lab</a>
       <a href="#contribute">Contribute</a>
     </nav>
   </header>
@@ -36,6 +37,23 @@
         <p>Use our <a href="publish/">project publishing guide</a> to put a public portfolio, club page or class project online under your own GitHub account.</p>
         <p>Try the <a href="https://github.com/scoifa/infra/blob/HEAD/docs/first-lab.md">local web server lab</a> to practice Linux networking and troubleshoot HTTP responses on your computer.</p>
         <p>Our proposed pilot would help two editors from one student society publish and hand over a page on GitHub Pages. Managed hosting and shared Linux accounts are ideas to evaluate with students.</p>
+      </div>
+    </section>
+
+    <section class="entry" id="lab" aria-labelledby="lab-title">
+      <h2 id="lab-title">SCOIFA Lab</h2>
+      <div>
+        <p>Boot a local NixOS virtual machine and use Caddy to serve sample sites inside the guest. Practice changing declarative configuration, reading service logs and recovering a working version.</p>
+        <p>Use x86-64 Linux or WSL2 with Nix and flakes enabled. Follow the <a href="https://github.com/scoifa/infra/blob/HEAD/docs/nixos-lab.md">VM setup guide</a>, then run this command from the infrastructure checkout.</p>
+        <pre class="lab-launch"><code>nix run .#lab</code></pre>
+        <p>The <a href="https://github.com/scoifa/services">experimental publishing CLI</a> runs separately on your computer. Use sample files to preview a revision, approve or reject it, and roll back a local release.</p>
+        <ul class="repo-links">
+          <li><a href="https://github.com/scoifa/infra">VM source</a></li>
+          <li><a href="https://github.com/scoifa/workshops">Lab workshops</a></li>
+          <li><a href="https://github.com/scoifa/infra/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+-label%3Ablocked">Open lab issues</a></li>
+          <li><a href="https://github.com/scoifa/services/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+-label%3Ablocked">Open publishing issues</a></li>
+          <li><a href="https://github.com/search?q=org%3Ascoifa+is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22+-label%3Ablocked&amp;type=issues">Good first issues</a></li>
+        </ul>
       </div>
     </section>
 
