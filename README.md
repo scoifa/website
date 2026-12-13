@@ -22,8 +22,9 @@ check local assets, page links and fragments under the Pages project path.
 The public site is deployed to [GitHub Pages](https://scoifa.github.io/website/).
 A maintainer selects **GitHub Actions** under **Settings → Pages** once.
 The [Website workflow](.github/workflows/pages.yml) checks pull requests and
-deploys only from `main`. It publishes only `public/`. Keep asset and page
-links relative so the site works under `/website/` and in local previews.
+publishes `public/` from `main`. The `github-pages` environment allows
+deployments from the `main` branch. Keep asset and page links relative so
+the site works under `/website/` and in local previews.
 
 After a change lands, check the Website run in **Actions**, open the live
 home page and publishing guide, and check that the stylesheet loads. If
