@@ -15,10 +15,16 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
 Open `http://127.0.0.1:8080`. Check narrow and wide widths and keyboard
-navigation, including the skip link. Run `python3 scripts/check_site.py` to
-check local assets, page links and fragments under the Pages project path.
-It also checks that the guide downloads the starter as `index.html` and that
-the starter has no linked stylesheet files. After changing the starter,
+navigation, including the skip link. Use Tab and Shift+Tab across the home
+page, guide and starter. Activate the guide step links and expandable example,
+then check that the code example can scroll while focused. Use the starter’s
+**Try the project** link in a browser opened on the downloaded file.
+
+Run `python3 scripts/check_site.py` to check document language, local assets,
+links and fragments under the Pages project path. Run
+`python3 -B -m unittest discover -s tests -v` for the regression fixtures. The
+checker also verifies the `index.html` download and requires inline data URLs
+for HTML assets in the starter. After changing the starter,
 download it from the guide and open it offline in a browser.
 Use regular files in `public/`. The check rejects symbolic links before
 the Pages action prepares the site artifact.
@@ -54,7 +60,8 @@ caddy run --config Caddyfile.example --adapter caddyfile
 ## Contribute
 
 Read the [community guidelines](https://github.com/scoifa/.github) before
-opening an issue or pull request.
+opening an issue or pull request. See the [website identity guide](art/identity.md)
+for the wordmark, accessible colors and share card source.
 
 ## License
 

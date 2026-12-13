@@ -183,6 +183,15 @@ h2 {
   margin-top: 0.55rem;
 }
 
+.troubleshooting dt {
+  font-weight: 700;
+}
+
+.troubleshooting dd {
+  margin: 0 0 0.75rem;
+  max-width: 62ch;
+}
+
 .repo-links {
   margin: 0.85rem 0 0;
   padding: 0;

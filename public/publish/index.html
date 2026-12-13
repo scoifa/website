@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Publish a public student project, portfolio or club site for free with GitHub Pages.">
   <title>Publish a student project site | SCOIFA</title>
+  <link rel="canonical" href="https://scoifa.github.io/website/publish/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Publish a student project site · SCOIFA">
+  <meta property="og:description" content="Download a one-file starter and learn to publish, update, and hand over a GitHub Pages site.">
+  <meta property="og:url" content="https://scoifa.github.io/website/publish/">
+  <meta property="og:image" content="https://scoifa.github.io/website/share.png">
+  <meta property="og:image:alt" content="SCOIFA wordmark above Student Computing and Open Infrastructure For All.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -70,7 +77,16 @@
     <section id="update" aria-labelledby="update-title">
       <h2 id="update-title">3. Update and share</h2>
       <p>Edit and commit <code>index.html</code> to publish an update. Use relative paths like <code>photos/demo.jpg</code> for files in your repository so they keep working under the project’s URL.</p>
-      <p>If the site shows an old version or returns a 404, check the latest deployment in the repository’s <strong>Actions</strong> tab. Verify that <code>index.html</code> is lowercase, at the root, and on the branch selected under <strong>Settings → Pages</strong>.</p>
+      <h3 id="troubleshooting">Troubleshoot a deployment</h3>
+      <dl class="troubleshooting">
+        <dt>The deployment is pending or failed</dt>
+        <dd>Open the latest Pages run in <strong>Actions</strong> for your commit. Wait for a pending run. For a failed run, open the failed job to find the step to fix before pushing another change.</dd>
+        <dt>The page returns 404 after deployment succeeds</dt>
+        <dd>Open the site from <strong>Settings → Pages</strong> to confirm the project URL. Check that lowercase <code>index.html</code> is in the publishing folder on the selected branch.</dd>
+        <dt>The page loads with missing styles or images</dt>
+        <dd>Check the failed asset URL in your browser’s Network panel. In <code>/student-project/</code>, <code>/style.css</code> requests a file at the domain root. Use <code>style.css</code> for a file next to <code>index.html</code> and match the filename’s case.</dd>
+      </dl>
+      <p>See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites">GitHub’s Pages 404 troubleshooting guide</a> if the project URL still fails.</p>
     </section>
 
     <section id="handover" aria-labelledby="handover-title">
