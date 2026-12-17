@@ -1,0 +1,79 @@
+.builder-intro {
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0 1rem;
+}
+
+.builder-grid:not([hidden]) {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 1.25rem;
+}
+
+.builder-grid h2 {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.builder-grid fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.builder-grid label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 650;
+}
+
+.builder-grid label span {
+  font-weight: 400;
+}
+
+.builder-grid :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.85rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #667e9f;
+  border-radius: 0.2rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.builder-grid textarea {
+  resize: vertical;
+}
+
+.builder-grid button {
+  margin-top: 0.35rem;
+  border: 1px solid var(--link);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.builder-grid button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.builder-grid iframe {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 65vh, 40rem);
+  border: 1px solid var(--rule);
+  background: #f5f6ee;
+}
+
+.builder-next {
+  margin-top: 0.85rem;
+}
+
+@media (min-width: 48rem) {
+  .builder-grid:not([hidden]) {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.4fr);
+  }
+}

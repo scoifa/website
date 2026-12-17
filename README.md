@@ -3,7 +3,9 @@
 A static introduction to [SCOIFA](https://github.com/scoifa), an independent
 student-run open-source computing collective. It uses HTML and CSS with system
 fonts and includes a guide to publishing student project sites under students’
-own GitHub accounts. The [starter page](public/publish/starter/index.html)
+own GitHub accounts. The [project page builder](public/publish/builder/index.html)
+uses a small browser script to customize and preview the starter locally. The
+[starter page](public/publish/starter/index.html)
 works as a single downloadable HTML file with its styles included.
 
 ## Preview
@@ -19,6 +21,11 @@ navigation, including the skip link. Use Tab and Shift+Tab across the home
 page, guide and starter. Activate the guide step links and expandable example,
 then check that the code example can scroll while focused. Use the starter’s
 **Try the project** link in a browser opened on the downloaded file.
+
+In the builder, edit the sample, try clearing an optional section, and
+download `index.html`. Open the download offline and verify that it matches
+the preview and retains the starter license comment. Try text containing
+`<` and `&` to check that the preview displays it literally.
 
 Run `python3 scripts/check_site.py` to check document language, local assets,
 links and fragments under the Pages project path. Run

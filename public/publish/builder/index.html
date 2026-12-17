@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview and download a one-file website for your student project, club or portfolio.">
+  <title>Project page builder | SCOIFA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="builder.css">
+  <script src="builder.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../">SCOIFA</a>
+    <nav aria-label="Main">
+      <a href="../">Publishing guide</a>
+      <a href="../../#resources">Resources</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="builder-intro">
+      <h1>Project page builder</h1>
+      <p>Replace the sample text, preview your page, then download it as one HTML file. Your edits stay in this tab.</p>
+    </div>
+    <p id="builder-status" role="status"></p>
+    <noscript><p>Enable JavaScript to use the builder, or download the sample below and edit it in a text editor.</p></noscript>
+    <div class="builder-grid" id="builder-workspace" hidden>
+      <form id="builder-form" aria-labelledby="editor-title" autocomplete="off">
+        <h2 id="editor-title">Edit your page</h2>
+        <fieldset disabled>
+          <label for="project-name">Project name</label>
+          <input id="project-name" name="title" required maxlength="100">
+
+          <label for="project-summary">Short description</label>
+          <textarea id="project-summary" name="summary" required maxlength="240" rows="2"></textarea>
+
+          <label for="project-about">About the project <span>(optional)</span></label>
+          <textarea id="project-about" name="about" maxlength="1200" rows="3"></textarea>
+
+          <label for="project-try">Try it <span>(optional)</span></label>
+          <textarea id="project-try" name="try" maxlength="1200" rows="3"></textarea>
+
+          <button class="primary-link" type="submit">Download index.html</button>
+        </fieldset>
+        <p class="builder-next"><a href="../#create">Upload and publish your file</a></p>
+      </form>
+      <section aria-labelledby="preview-title">
+        <h2 id="preview-title">Page preview</h2>
+        <iframe id="builder-preview" title="Preview of your project page" sandbox></iframe>
+      </section>
+    </div>
+    <p class="builder-next"><a id="builder-starter" href="../starter/index.html" download="index.html">Download the original sample</a></p>
+  </main>
+</body>
+</html>
