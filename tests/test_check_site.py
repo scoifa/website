@@ -42,3 +42,27 @@ class SiteChecks(TestCase):
         message = str(failure.exception)
         self.assertIn("src='https://example.com/app.js' must use one inline data URL", message)
         self.assertIn("src='../../share.png' must use one inline data URL", message)
+
+    def test_starter_css_rejects_import_and_relative_asset(self):
+        self.insert_in_starter(
+            '<style>@import "https://example.com/extra.css";</style>'
+            '<div style="background: url(../../share.png)"></div>'
+        )
+        with self.assertRaises(SystemExit) as failure:
+            check_site(self.public)
+        self.assertIn("CSS @import", str(failure.exception))
+        self.assertIn("CSS url('../../share.png')", str(failure.exception))
+
+    def test_starter_css_allows_data_fragments_and_ignores_literal_text(self):
+        self.insert_in_starter(
+            '<style>/* url(remote.png) */ p::after { content: "url(remote.png)"; }'
+            'p { filter: url(#mask); }</style>'
+            '<div style="background: url(data:image/png;base64,AA==)"></div>'
+        )
+        with redirect_stdout(StringIO()):
+            check_site(self.public)
+
+    def test_starter_css_recognizes_escaped_url_function(self):
+        self.insert_in_starter(r'<style>p { background: u\72l("elsewhere.png"); }</style>')
+        with self.assertRaisesRegex(SystemExit, "CSS url.*elsewhere.png"):
+            check_site(self.public)

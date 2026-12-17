@@ -31,7 +31,8 @@ Run `python3 scripts/check_site.py` to check document language, local assets,
 links and fragments under the Pages project path. Run
 `python3 -B -m unittest discover -s tests -v` for the regression fixtures. The
 checker also verifies the `index.html` download and requires inline data URLs
-for HTML assets in the starter. After changing the starter,
+for HTML assets in the starter. Starter CSS can use data URLs and same-page
+fragments. Keep stylesheet rules in the file. After changing the starter,
 download it from the guide and open it offline in a browser.
 Use regular files in `public/`. The check rejects symbolic links before
 the Pages action prepares the site artifact.
@@ -50,6 +51,11 @@ home page and publishing guide, and check that the stylesheet loads. If
 a deployment breaks, revert the source commit on `main` and verify the
 replacement deployment. If Pages is unavailable, the source and preview
 command remain usable from a clone.
+
+Run `python3 scripts/smoke_site.py` to check the deployed home page,
+publishing guide, starter download and share image without credentials.
+Pass `--base-url http://127.0.0.1:8080/` against the local preview. The check
+still expects production canonical URLs when checking a local copy.
 
 See [GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 for the repository settings and required permissions.
