@@ -4,6 +4,11 @@ from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit
 
+if __package__:
+    from .offline_css import offline_css_errors
+else:
+    from offline_css import offline_css_errors
+
 
 class Page(HTMLParser):
     def __init__(self, source):
@@ -11,8 +16,11 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.downloads = []
+        self.canonical = []
         self.language = ""
         self.resources = []
+        self.styles = []
+        self.style_block = None
         self.feed(source)
         self.close()
 
@@ -26,8 +34,14 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         self.links.extend(attrs[key] for key in ("href", "src") if attrs.get(key))
         href = attrs.get("href")
+        if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
+            self.canonical.append(href)
         if tag == "a" and href and "download" in attrs:
             self.downloads.append((href, attrs["download"]))
+        if attrs.get("style"):
+            self.styles.append(attrs["style"])
+        if tag == "style":
+            self.style_block = []
         for key in ("src", "srcset", "poster"):
             if attrs.get(key):
                 self.resources.append((key, attrs[key]))
@@ -35,6 +49,15 @@ class Page(HTMLParser):
             self.resources.append(("href", href))
         if tag == "object" and attrs.get("data"):
             self.resources.append(("data", attrs["data"]))
+
+    def handle_data(self, data):
+        if self.style_block is not None:
+            self.style_block.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "style" and self.style_block is not None:
+            self.styles.append("".join(self.style_block))
+            self.style_block = None
 
 
 def check_site(public):
@@ -69,6 +92,8 @@ def check_site(public):
             errors.append(f"{starter}: use one inline data URL in src instead of srcset")
         elif urlsplit(resource).scheme != "data":
             errors.append(f"{starter}: {attr}={resource!r} must use one inline data URL")
+    for style in pages[starter].styles:
+        errors.extend(f"{starter}: {error}" for error in offline_css_errors(style))
 
     for filename, page in pages.items():
         if not page.language:
