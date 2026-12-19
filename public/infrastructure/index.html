@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how SCOIFA uses a student-operated Raspberry Pi and local labs to practice open infrastructure.">
+  <title>Infrastructure | SCOIFA</title>
+  <link rel="canonical" href="https://scoifa.github.io/website/infrastructure/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Infrastructure | SCOIFA">
+  <meta property="og:description" content="Learn how SCOIFA uses a student-operated Raspberry Pi and local labs to practice open infrastructure.">
+  <meta property="og:url" content="https://scoifa.github.io/website/infrastructure/">
+  <meta property="og:image" content="https://scoifa.github.io/website/share.png">
+  <meta property="og:image:alt" content="SCOIFA wordmark above Student Computing and Open Infrastructure For All.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../">SCOIFA</a>
+    <nav aria-label="Main">
+      <a href="../community/">Community</a>
+      <a href="../docs/">Docs</a>
+      <a href="./" aria-current="page">Infrastructure</a>
+      <a href="../publish/">Publishing guide</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro">
+      <h1>Infrastructure</h1>
+      <p>Students can learn to configure, operate, and recover the systems that support their community.</p>
+    </section>
+    <section class="entry" aria-labelledby="node">
+      <h2 id="node">The first node</h2>
+      <div>
+        <p>node-01 is an ARM64 Raspberry Pi 4 with 4 GB of RAM and a 256 GB USB SSD. It runs NixOS from a declarative flake. The node previously ran Shaky Bot as a systemd service with a SQLite database, and operators verified Discord slash-command registration.</p>
+        <p>That deployment is a recorded milestone. The <a href="https://github.com/scoifa/infra/blob/main/docs/node-01.md">node commissioning record</a> describes the evidence and remaining checks.</p>
+      </div>
+    </section>
+    <section class="entry" aria-labelledby="take-part">
+      <h2 id="take-part">Learn to operate it</h2>
+      <div>
+        <p>Start with the <a href="https://github.com/scoifa/workshops/blob/main/scoifa-lab/README.md">SCOIFA Lab workshop</a>. In a local NixOS VM you can change a service, read its journal, and practice rollback. You can also <a href="https://github.com/scoifa/infra/issues">help improve an infrastructure runbook</a> or reproduce a documented check.</p>
+      </div>
+    </section>
+    <section class="entry" aria-labelledby="compute">
+      <h2 id="compute">Shared computing experiments</h2>
+      <div>
+        <p>We want to explore students volunteering spare CPU, disk, or GPU capacity for approved jobs they can pause or withdraw from. A first experiment could run independent jobs such as rendering frames or batch inference, with explicit limits and a way to verify results.</p>
+        <p>Shared GPU clusters and tightly coupled training remain research ideas. They depend on available hardware, measured network performance, and workload isolation. Public compute access is outside the current deployment.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>SCOIFA operates independently of the college. Read our <a href="https://github.com/scoifa/.github/blob/main/PRIVACY.md">privacy notice</a>.</p>
+  </footer>
+</body>
+</html>
