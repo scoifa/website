@@ -208,3 +208,16 @@ h2 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.task-links {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.task-links li + li {
+  margin-top: 0.35rem;
+}
+
+.site-header nav [aria-current="page"] {
+  font-weight: 700;
+}
