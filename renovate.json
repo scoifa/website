@@ -1,6 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
-  ]
+    "github>scoifa/.github:renovate-base"
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "pip_requirements"
+  ],
+  "pip_requirements": {
+    "managerFilePatterns": [
+      "/^(scripts\\/requirements-coverage\\.txt)$/"
+    ]
+  }
 }
