@@ -61,15 +61,21 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
-  reports:
+  codecov:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: check
     permissions:
       contents: read
       id-token: write
-    uses: scoifa/.github/.github/workflows/report.yml@f075da534eddbd2a613707e5104d6f4d999461cd
+    uses: scoifa/.github/.github/workflows/report.yml@169d75e3d65fb8c169225e9b5c21d1c9cd3b7f03
+    with:
+      coverage-files: '{"flags": [{"name": "python-tooling", "file": "python.xml"}]}'
+
+  sonar:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SONAR_CI_ENABLED == 'true'
+    needs: check
+    uses: scoifa/.github/.github/workflows/sonar.yml@169d75e3d65fb8c169225e9b5c21d1c9cd3b7f03
     with:
       coverage: true
-      coverage-files: '{"flags": [{"name": "python-tooling", "file": "python.xml"}]}'
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
