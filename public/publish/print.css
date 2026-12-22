@@ -1,0 +1,86 @@
+/* Keep the workshop handout readable without the site's navigation. */
+:root {
+  background: white;
+  color: black;
+  font: 11pt / 1.5 system-ui, sans-serif;
+}
+
+body,
+.guide,
+.guide p,
+.guide dd {
+  max-width: none;
+  padding: 0;
+}
+
+.skip-link,
+.site-header,
+.guide-nav,
+.site-footer {
+  display: none;
+}
+
+.intro {
+  padding: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 20pt;
+  max-width: none;
+  margin: 0 0 0.5rem;
+}
+
+.guide section {
+  padding: 0.7rem 0;
+  break-inside: avoid;
+}
+
+h2,
+h3,
+dt {
+  break-after: avoid;
+}
+
+p,
+li,
+dd,
+details {
+  break-inside: avoid;
+}
+
+/* Print the sample even if the disclosure is closed on screen. */
+details::details-content {
+  content-visibility: visible;
+}
+
+summary {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+.guide pre {
+  font-size: 9pt;
+  padding: 0.5rem;
+  overflow: visible;
+  white-space: pre-wrap;
+}
+
+.repo-links {
+  display: block;
+}
+
+a,
+code {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+a::after {
+  content: " (" attr(href) ")";
+  font-size: 9pt;
+}
+
+.repo-links a:not([href^="https:"])::after {
+  content: " (https://scoifa.github.io/website/publish/" attr(href) ")";
+}

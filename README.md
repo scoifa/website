@@ -22,6 +22,9 @@ page, guide and starter. Activate the guide step links and expandable example,
 then check that the code example can scroll while focused. Use the starter’s
 **Try the project** link in a browser opened on the downloaded file.
 
+Repeat the [screen reader, zoom, mobile and print checks](tests/accessibility.md)
+after changing guide content or typography.
+
 In the builder, edit the sample, try clearing an optional section, and
 download `index.html`. Open the download offline and verify that it matches
 the preview and retains the starter license comment. Try text containing
