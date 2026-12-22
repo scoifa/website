@@ -50,14 +50,17 @@ def check_share_image(url):
 
 def smoke_site(base):
     starter = urljoin(base, "publish/starter/index.html")
-    checks = (
-        (base, check_page, {"canonical": PUBLIC_BASE}),
+    checks = [
+        (urljoin(base, path), check_page, {"canonical": urljoin(PUBLIC_BASE, path)})
+        for path in ("", "start/", "community/", "docs/", "infrastructure/", "publish/builder/")
+    ]
+    checks.extend((
         (urljoin(base, "publish/"), check_page, {
             "canonical": urljoin(PUBLIC_BASE, "publish/"), "download_url": starter,
         }),
         (starter, check_page, {}),
         (urljoin(base, "share.png"), check_share_image, {}),
-    )
+    ))
     passed = True
     for url, check, options in checks:
         try:

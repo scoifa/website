@@ -73,10 +73,13 @@ a deployment breaks, revert the source commit on `main` and verify the
 replacement deployment. If Pages is unavailable, the source and preview
 command remain usable from a clone.
 
-Run `python3 scripts/smoke_site.py` to check the deployed home page,
-publishing guide, starter download and share image without credentials.
-Pass `--base-url http://127.0.0.1:8080/` against the local preview. The check
-still expects production canonical URLs when checking a local copy.
+Run `python3 -B scripts/smoke_site.py` to check the deployed home page,
+Start here, Community, Docs, Infrastructure, publishing guide, builder,
+starter download and share image without credentials. Pass
+`--base-url http://127.0.0.1:8080/` against the local preview. To also
+exercise the Pages prefix, serve a directory containing a copy of `public`
+named `website` and pass `--base-url http://127.0.0.1:8080/website/`.
+The check expects production canonical URLs even on local copies.
 
 See [GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 for the repository settings and required permissions.
