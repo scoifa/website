@@ -37,6 +37,27 @@ download it from the guide and open it offline in a browser.
 Use regular files in `public/`. The check rejects symbolic links before
 the Pages action prepares the site artifact.
 
+## Check builder downloads in Chromium
+
+Run the optional browser check from the repository root with Python 3 and
+a temporary virtual environment. Only the test needs Playwright.
+
+```sh
+venv=$(mktemp -d)
+python3 -m venv "$venv"
+"$venv/bin/python" -m pip install playwright
+"$venv/bin/python" -m playwright install --only-shell chromium
+"$venv/bin/python" tests/browser_builder.py -v
+```
+
+The test serves a temporary copy under `/website/` on loopback. It loads
+the sample, switches offline, then fills in fictional Unicode text and
+multiline paragraphs. With neither, either and both optional fields set,
+it checks the visible sections and **Try the project** link, downloads
+`index.html` and compares its rendered text with the preview in a fresh
+offline browser context. The server and temporary site close automatically.
+Remove the temporary virtual environment when finished.
+
 ## Publish
 
 The public site is deployed to [GitHub Pages](https://scoifa.github.io/website/).
